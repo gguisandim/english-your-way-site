@@ -1372,3 +1372,51 @@ img { display: block; max-width: 100%; height: auto; }
     right: 2px;
   }
 }
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.contact-actions .contact-whatsapp {
+  margin-top: 0;
+}
+
+.contact-email {
+  background: var(--black, #080808);
+  border-color: var(--red, #741f25);
+}
+
+.contact-email:hover {
+  background: var(--paper, #f2eee7);
+  color: var(--black, #080808);
+  box-shadow: 8px 8px 0 var(--red, #741f25);
+}
+
+.contact-email-address {
+  display: inline-block;
+  margin-top: 1.2rem;
+  color: rgba(242, 238, 231, 0.72);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  transition: color 180ms ease;
+}
+
+.contact-email-address:hover {
+  color: var(--paper, #f2eee7);
+}
+
+@media (max-width: 640px) {
+  .contact-actions {
+    display: grid;
+  }
+
+  .contact-actions .contact-whatsapp {
+    width: 100%;
+  }
+}

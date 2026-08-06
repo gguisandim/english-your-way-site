@@ -5,6 +5,9 @@ import { Reveal } from "./Reveal";
 const whatsappUrl =
   "https://wa.me/559189125623?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20ingl%C3%AAs.";
 
+const emailUrl =
+  "mailto:teacheroliveirah@gmail.com?subject=Parceria%20ou%20proposta&body=Ol%C3%A1%21%20Gostaria%20de%20conversar%20sobre%20uma%20parceria%20ou%20proposta.";
+
 export function Contact() {
   return (
     <section className="section contact" id="contato">
@@ -22,19 +25,37 @@ export function Contact() {
 
           <div className="contact-copy">
             <p>
-              Entre em contato para conhecer melhor as aulas e consultar
-              horários disponíveis.
+              Para conhecer as aulas e consultar horários, entre em contato pelo
+              WhatsApp. Parcerias e propostas podem ser enviadas por e-mail.
             </p>
 
+            <div className="contact-actions">
+              <a
+                className="contact-whatsapp"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Conversar pelo WhatsApp sobre as aulas"
+              >
+                <span aria-hidden="true">↗</span>
+                WHATSAPP PARA AULAS
+              </a>
+
+              <a
+                className="contact-whatsapp contact-email"
+                href={emailUrl}
+                aria-label="Enviar proposta ou parceria por e-mail"
+              >
+                <span aria-hidden="true">✉</span>
+                PARCERIAS E PROPOSTAS
+              </a>
+            </div>
+
             <a
-              className="contact-whatsapp"
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Conversar pelo WhatsApp"
+              className="contact-email-address"
+              href="mailto:teacheroliveirah@gmail.com"
             >
-              <span aria-hidden="true">↗</span>
-              FALAR NO WHATSAPP
+              teacheroliveirah@gmail.com
             </a>
           </div>
 
