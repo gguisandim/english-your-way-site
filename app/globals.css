@@ -1420,3 +1420,139 @@ img { display: block; max-width: 100%; height: auto; }
     width: 100%;
   }
 }
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.contact-actions .contact-whatsapp {
+  margin-top: 0;
+}
+
+.contact-email {
+  background: var(--black, #080808);
+  border-color: var(--red, #741f25);
+}
+
+.contact-email-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+
+  border: 1px dashed rgba(242, 238, 231, 0.55);
+  background: rgba(8, 8, 8, 0.34);
+  box-shadow: 5px 5px 0 rgba(8, 8, 8, 0.7);
+}
+
+.contact-email-content {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.contact-email-label {
+  color: rgba(242, 238, 231, 0.58);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.contact-email-address {
+  color: var(--paper, #f2eee7);
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(0.78rem, 1.3vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.contact-email-address:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.contact-copy-button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+
+  min-height: 42px;
+  padding: 0.7rem 0.85rem;
+
+  border: 1px solid var(--paper, #f2eee7);
+  background: transparent;
+  color: var(--paper, #f2eee7);
+
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.contact-copy-button:hover {
+  transform: translateY(-2px);
+  background: var(--paper, #f2eee7);
+  color: var(--black, #080808);
+}
+
+.contact-copy-button.is-copied {
+  border-color: var(--red-hot, #c85a5e);
+  background: var(--red, #741f25);
+  color: var(--paper, #f2eee7);
+}
+
+.contact-copy-button:focus-visible {
+  outline: 2px solid var(--paper, #f2eee7);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+}
+
+@media (max-width: 640px) {
+  .contact-actions {
+    display: grid;
+  }
+
+  .contact-actions .contact-whatsapp {
+    width: 100%;
+  }
+
+  .contact-email-box {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .contact-copy-button {
+    width: 100%;
+  }
+}
