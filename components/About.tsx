@@ -18,7 +18,7 @@ export function About() {
       <div className="about-grid">
         <Reveal className="about-heading">
           <motion.p className="hand-note" style={{ x: noteX }}>language has no boxes ↓</motion.p>
-          <h2>ABOUT THE<br /><em>CLASSES.</em></h2>
+          <h2>ABOUT THE<br /><em>TEACHER.</em></h2>
         </Reveal>
 
         <Reveal className="about-copy" delay={0.08}>
@@ -37,7 +37,7 @@ export function About() {
                 height={800}
                 sizes="(max-width: 820px) 70vw, 300px"
               />
-              <span>EXPLORE / CONNECT / LEARN</span>
+              <span>♡</span>
             </TiltCard>
           </Reveal>
           <Reveal className="about-photo-secondary" delay={0.24}>
@@ -49,7 +49,7 @@ export function About() {
                 height={800}
                 sizes="150px"
               />
-              <span>BE YOURSELF.</span>
+              <span>☆</span>
             </TiltCard>
           </Reveal>
         </motion.div>

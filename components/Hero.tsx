@@ -113,7 +113,7 @@ export function Hero() {
                 height={800}
                 sizes="150px"
               />
-              <small>have fun ✦</small>
+              <small>✦</small>
             </TiltCard>
             <TiltCard className="mini-photo mini-photo-celebration" strength={5}>
               <span className="photo-tape tape-red" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function Hero() {
                 height={800}
                 sizes="150px"
               />
-              <small>be yourself.</small>
+              <small>✦</small>
             </TiltCard>
           </motion.div>
 
@@ -138,8 +138,8 @@ export function Hero() {
               priority
               sizes="(max-width: 900px) 86vw, 43vw"
             />
-            <span className="portrait-label label-top">LEARN / SPEAK / GROW</span>
-            <span className="portrait-label label-bottom">BE YOURSELF.</span>
+            <span className="portrait-label label-top">✦</span>
+            <span className="portrait-label label-bottom">✦</span>
           </TiltCard>
           <motion.span className="hero-star hero-star-one" style={{ x: portraitX, y: portraitY }} aria-hidden="true">☆</motion.span>
           <motion.span className="hero-star hero-star-two" style={{ x: collageX, y: collageY }} aria-hidden="true">✦</motion.span>
