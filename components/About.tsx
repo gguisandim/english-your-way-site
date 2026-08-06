@@ -273,7 +273,7 @@ export function About() {
                     className="about-polaroid-image"
                   />
                   <span className="about-polaroid-caption">
-                    twenty one pilots memory ✦
+                    ✦
                   </span>
                 </TiltCard>
               </motion.div>
