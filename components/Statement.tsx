@@ -12,7 +12,7 @@ export function Statement() {
   return (
     <section ref={ref} className="statement" aria-label="Mensagem">
       <motion.p style={{ x: left }}>START WHERE YOU ARE.</motion.p>
-      <motion.h2 style={{ x: right }}>SPEAK MORE. <strong>BE YOU.</strong></motion.h2>
+      <motion.h2 style={{ x: right }}>LEARN BY <strong>YOUR RULES.</strong></motion.h2>
       <span aria-hidden="true">★</span>
     </section>
   );
