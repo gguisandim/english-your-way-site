@@ -18,7 +18,7 @@ const words = [
   { text: "YOU", tone: "dark", rotate: 1 },
   { text: "SPEAK", tone: "red", rotate: -1 },
   { text: "ENGLISH", tone: "paper", rotate: 1 },
-  { text: "YET?", tone: "red", rotate: 2 },
+  { text: "?", tone: "red", rotate: 2 },
 ];
 
 export function Hero() {
@@ -60,7 +60,7 @@ export function Hero() {
             English, but make it yours.
           </motion.span>
 
-          <h1 className="hero-title" aria-label="Do you speak English yet?">
+          <h1 className="hero-title" aria-label="Do you speak English?">
             {words.map((word, index) => (
               <motion.span
                 key={word.text}
