@@ -169,7 +169,7 @@ export function About() {
               <p>
                 Sou formada pela <strong>UFPA</strong>, em{" "}
                 <strong>Licenciatura em Língua Inglesa</strong>, atuo como
-                professora em cursos de idiomas há <strong>2 anos</strong>,
+                professora em cursos de idiomas <strong>desde 2024</strong>,
                 assim como dou aulas particulares adaptadas pro contexto
                 comunicativo, focando em conversação e vocabulário.
               </p>

@@ -14,11 +14,11 @@ import { MagneticLink } from "./MagneticLink";
 import { TiltCard } from "./TiltCard";
 
 const words = [
-  { text: "DO", tone: "paper", rotate: -2 },
-  { text: "YOU", tone: "dark", rotate: 1 },
-  { text: "SPEAK", tone: "red", rotate: -1 },
-  { text: "ENGLISH", tone: "paper", rotate: 1 },
-  { text: "?", tone: "red", rotate: 2 },
+  { text: "APRENDA", tone: "paper", rotate: -2 },
+  { text: "INGLÊS", tone: "dark", rotate: 1 },
+  { text: "DO", tone: "red", rotate: -1 },
+  { text: "SEU", tone: "paper", rotate: 1 },
+  { text: "JEITO", tone: "red", rotate: 2 },
 ];
 
 export function Hero() {

@@ -9,7 +9,7 @@ const classes = [
     number: "01",
     icon: "•••",
     title: "Conversation",
-    text: "Prática de comunicação em situações reais e do cotidiano.",
+    text: "Prática de conversação em situações reais e do cotidiano.",
     tone: "dark",
   },
   {
@@ -23,14 +23,14 @@ const classes = [
     number: "03",
     icon: "✎",
     title: "Grammar",
-    text: "Estruturas da língua apresentadas de maneira clara e contextualizada.",
+    text: "Gramática apresentada de maneira clara e contextualizada.",
     tone: "red",
   },
   {
     number: "04",
     icon: "↯",
     title: "Practice",
-    text: "Exercícios e atividades para aplicar o conteúdo aprendido.",
+    text: "Exercícios e atividades práticas para aplicar o conteúdo aprendido.",
     tone: "dark",
   },
 ];
