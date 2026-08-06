@@ -810,3 +810,565 @@ img { display: block; max-width: 100%; height: auto; }
     width: 100%;
   }
 }
+/* =========================================================
+   ABOUT PROFILE — editorial collage
+   ========================================================= */
+.about-profile {
+  padding-top: 120px;
+}
+
+.about-profile-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.42fr);
+  align-items: end;
+  gap: clamp(32px, 6vw, 90px);
+  margin-bottom: clamp(58px, 8vw, 110px);
+}
+
+.about-profile-heading > div:first-child {
+  position: relative;
+}
+
+.about-profile-note {
+  position: absolute;
+  top: -42px;
+  left: 7%;
+  margin: 0;
+  color: #c85a5e;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 14px;
+  white-space: nowrap;
+  transform: rotate(-4deg);
+}
+
+.about-profile-lead {
+  max-width: 500px;
+  margin: 0 0 8px;
+  color: #d3cdc4;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.75;
+}
+
+.about-profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+  align-items: start;
+  gap: clamp(42px, 7vw, 110px);
+}
+
+.about-content-stack {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.about-panel {
+  position: relative;
+  padding: clamp(24px, 3.4vw, 46px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+}
+
+.about-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.about-panel::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 34px;
+  top: -12px;
+  right: 12%;
+  background: rgba(225, 217, 203, 0.66);
+  transform: rotate(3deg);
+  opacity: 0.5;
+}
+
+.about-panel-paper {
+  color: var(--black);
+  border-color: rgba(8, 8, 8, 0.12);
+  background: var(--paper);
+  clip-path: polygon(0.8% 1.2%, 98.8% 0, 100% 97.5%, 1.4% 100%, 0 47%);
+}
+
+.about-panel-red {
+  color: #f0ebe2;
+  background:
+    linear-gradient(130deg, rgba(115, 25, 31, 0.98), rgba(44, 11, 14, 0.98));
+  clip-path: polygon(0 2%, 98.6% 0, 100% 95%, 2% 100%, 0.6% 52%);
+}
+
+.about-panel-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 0.48rem 0.72rem;
+  color: var(--paper);
+  background: var(--black);
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 rgba(114, 24, 30, 0.72);
+}
+
+.about-panel-paper .about-panel-label {
+  background: var(--red-deep);
+  box-shadow: 4px 4px 0 var(--black);
+}
+
+.about-panel h3,
+.about-panel p {
+  position: relative;
+  z-index: 1;
+}
+
+.about-panel h3 {
+  max-width: 720px;
+  margin: 0 0 24px;
+  font-size: clamp(1.45rem, 2.2vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.about-panel p {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.08vw, 1.08rem);
+  line-height: 1.78;
+}
+
+.about-panel p + p {
+  margin-top: 17px;
+}
+
+.about-panel strong {
+  font-weight: 900;
+}
+
+.about-panel-paper strong {
+  color: var(--red-deep);
+}
+
+.about-panel-red strong {
+  color: #fff;
+}
+
+.about-collage {
+  position: sticky;
+  top: calc(var(--header) + 34px);
+  min-height: 940px;
+  isolation: isolate;
+}
+
+.about-collage::before {
+  content: "";
+  position: absolute;
+  inset: 92px 1% 88px 5%;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 24% 20%, rgba(255, 255, 255, 0.09), transparent 22%),
+    linear-gradient(145deg, #65151b, #26090c 72%);
+  clip-path: polygon(5% 0, 100% 5%, 95% 95%, 0 100%, 3% 48%);
+  box-shadow: 0 42px 90px rgba(0, 0, 0, 0.36);
+}
+
+.about-collage::after {
+  content: "";
+  position: absolute;
+  inset: 115px -2% 65px 18%;
+  z-index: -1;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(45deg, #fff 25%, transparent 25%),
+    linear-gradient(-45deg, #fff 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #fff 75%),
+    linear-gradient(-45deg, transparent 75%, #fff 75%);
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+  background-size: 18px 18px;
+  mask-image: linear-gradient(135deg, transparent, #000 44%, transparent 88%);
+}
+
+.about-polaroid {
+  position: relative;
+  padding: 10px 10px 46px;
+  color: var(--black);
+  background: var(--paper);
+  box-shadow: 0 30px 75px rgba(0, 0, 0, 0.48);
+}
+
+.about-polaroid-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.about-polaroid-caption {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 13px;
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.about-polaroid-main {
+  position: absolute;
+  top: 145px;
+  right: 24px;
+  z-index: 3;
+  width: min(78%, 345px);
+  transform: rotate(3deg);
+}
+
+.about-polaroid-main .about-polaroid-image {
+  aspect-ratio: 4 / 5;
+  object-position: 50% 48%;
+}
+
+.about-animal-card {
+  position: absolute;
+  top: 15px;
+  left: -8px;
+  z-index: 6;
+}
+
+.about-polaroid-animal {
+  width: 188px;
+  transform: rotate(-7deg);
+}
+
+.about-polaroid-animal .about-polaroid-image {
+  aspect-ratio: 4 / 5;
+  object-position: 56% 50%;
+}
+
+.about-cat-card {
+  position: absolute;
+  right: -20px;
+  bottom: 34px;
+  z-index: 11;
+}
+
+.about-polaroid-cat {
+  width: 276px;
+  transform: rotate(6deg);
+  box-shadow: 0 34px 82px rgba(0, 0, 0, 0.58);
+}
+
+.about-polaroid-cat .about-polaroid-image {
+  aspect-ratio: 4 / 3;
+  object-position: 56% 50%;
+}
+
+.about-reference-sticker {
+  position: absolute;
+  z-index: 8;
+  width: 112px;
+  margin: 0;
+  padding: 7px 7px 27px;
+  color: var(--black);
+  background: #eee8dd;
+  border: 1px solid rgba(8, 8, 8, 0.18);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36);
+  pointer-events: none;
+}
+
+.about-reference-sticker img {
+  display: block;
+  width: 100%;
+  height: 94px;
+  object-fit: cover;
+  filter: saturate(0.82) contrast(1.06);
+}
+
+.about-reference-sticker figcaption,
+.about-sticker-caption {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: 8px;
+  overflow: hidden;
+  font-family: "Courier New", monospace;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.about-sticker-top {
+  top: 102px;
+  right: -54px;
+}
+
+.about-sticker-olivia {
+  top: 18px;
+  right: 76px;
+  width: 122px;
+}
+
+.about-sticker-chappell {
+  top: 400px;
+  left: -58px;
+}
+
+.about-sticker-spider {
+  top: 586px;
+  left: -18px;
+}
+
+.about-sticker-lorde {
+  right: 44px;
+  bottom: -4px;
+}
+
+.about-reference-trigger {
+  appearance: none;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.about-reference-trigger:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 5px;
+}
+
+.about-reference-trigger::after {
+  content: "×3";
+  position: absolute;
+  top: -11px;
+  right: -9px;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  color: var(--paper);
+  background: var(--red-deep);
+  font-family: "Courier New", monospace;
+  font-size: 8px;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 var(--black);
+}
+
+.about-secret-memory {
+  position: absolute;
+  top: 500px;
+  left: 62px;
+  z-index: 10;
+  width: 248px;
+  transform-origin: 50% 100%;
+}
+
+.about-polaroid-memory {
+  width: 100%;
+  transform: rotate(-4deg);
+}
+
+.about-polaroid-memory .about-polaroid-image {
+  aspect-ratio: 4 / 5;
+  object-position: 50% 48%;
+}
+
+
+.about-collage-star {
+  position: absolute;
+  z-index: 8;
+  color: var(--paper);
+  font-size: 48px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.about-collage-star-one {
+  top: 318px;
+  right: -12px;
+  transform: rotate(12deg);
+}
+
+.about-collage-star-two {
+  left: 36px;
+  bottom: 166px;
+  color: #c85a5e;
+  font-size: 38px;
+}
+
+@media (max-width: 1180px) {
+  .about-profile-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(330px, 0.78fr);
+    gap: 44px;
+  }
+
+  .about-collage {
+    min-height: 900px;
+  }
+
+  .about-reference-sticker {
+    width: 98px;
+  }
+
+  .about-reference-sticker img {
+    height: 82px;
+  }
+
+  .about-sticker-top {
+    right: -22px;
+  }
+
+  .about-sticker-olivia {
+    right: 64px;
+  }
+
+  .about-sticker-chappell {
+    left: -28px;
+  }
+}
+
+@media (max-width: 920px) {
+  .about-profile-heading {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-profile-lead {
+    max-width: 620px;
+  }
+
+  .about-profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-collage {
+    position: relative;
+    top: auto;
+    width: min(100%, 530px);
+    min-height: 880px;
+    margin: 10px auto 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .about-profile {
+    padding-top: 90px;
+  }
+
+  .about-panel {
+    padding: 24px 19px 28px;
+  }
+
+  .about-panel h3 {
+    font-size: 1.42rem;
+  }
+
+  .about-panel p {
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+
+  .about-collage {
+    width: 100%;
+    min-height: 780px;
+  }
+
+  .about-collage::before {
+    inset: 98px 0 75px 2%;
+  }
+
+  .about-polaroid-main {
+    top: 155px;
+    right: 4px;
+    width: min(76vw, 300px);
+  }
+
+  .about-polaroid-animal {
+    width: min(43vw, 156px);
+  }
+
+  .about-polaroid-cat {
+    width: min(66vw, 232px);
+  }
+
+  .about-cat-card {
+    right: -2px;
+    bottom: 42px;
+  }
+
+  .about-reference-sticker {
+    width: 82px;
+    padding: 5px 5px 23px;
+  }
+
+  .about-reference-sticker img {
+    height: 68px;
+  }
+
+  .about-reference-sticker figcaption,
+.about-sticker-caption {
+    font-size: 6px;
+  }
+
+  .about-sticker-top {
+    top: 94px;
+    right: 0;
+  }
+
+  .about-sticker-olivia {
+    top: 18px;
+    right: 42%;
+    width: 88px;
+  }
+
+  .about-sticker-chappell {
+    top: 405px;
+    left: 0;
+  }
+
+  .about-sticker-spider {
+    top: 565px;
+    left: 14px;
+  }
+
+  .about-sticker-lorde {
+    right: 40%;
+    bottom: 0;
+  }
+
+  .about-secret-memory {
+    top: 500px;
+    left: 50%;
+    width: min(58vw, 218px);
+    margin-left: -46%;
+  }
+
+  .about-reference-trigger::after {
+    width: 23px;
+    height: 23px;
+    font-size: 7px;
+  }
+
+  .about-collage-star-one {
+    right: 2px;
+  }
+}
