@@ -1,13 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import {
-  AnimatePresence,
-  motion,
-  useScroll,
-  useTransform,
-} from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { useRef } from "react";
 import { Reveal } from "./Reveal";
 import { TiltCard } from "./TiltCard";
 
@@ -18,7 +13,6 @@ const floatingStickers = [
     className: "about-sticker-top",
     duration: 5.2,
     rotate: [-4, 2, -4],
-    secretTrigger: true,
   },
   {
     src: "/images/sticker-olivia-rodrigo.webp",
@@ -52,45 +46,6 @@ const floatingStickers = [
 
 export function About() {
   const ref = useRef<HTMLElement>(null);
-  const twentyOneClickCount = useRef(0);
-  const clickResetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [showTwentyOneMemory, setShowTwentyOneMemory] = useState(false);
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-
-  const headingX = useTransform(scrollYProgress, [0, 1], [-28, 32]);
-  const collageY = useTransform(scrollYProgress, [0, 1], [44, -30]);
-
-  useEffect(() => {
-    return () => {
-      if (clickResetTimer.current) {
-        clearTimeout(clickResetTimer.current);
-      }
-    };
-  }, []);
-
-  function handleTwentyOnePilotsClick() {
-    if (showTwentyOneMemory) return;
-
-    twentyOneClickCount.current += 1;
-
-    if (clickResetTimer.current) {
-      clearTimeout(clickResetTimer.current);
-    }
-
-    if (twentyOneClickCount.current >= 3) {
-      twentyOneClickCount.current = 0;
-      setShowTwentyOneMemory(true);
-      return;
-    }
-
-    clickResetTimer.current = setTimeout(() => {
-      twentyOneClickCount.current = 0;
-    }, 900);
-  }
 
   return (
     <section ref={ref} className="section about about-profile" id="sobre">
@@ -101,9 +56,7 @@ export function About() {
 
       <div className="about-profile-heading">
         <Reveal>
-          <motion.p className="about-profile-note" style={{ x: headingX }}>
-            music · culture · language ↓
-          </motion.p>
+          <p className="about-profile-note">music · culture · language ↓</p>
 
           <h2>
             ABOUT
@@ -114,8 +67,8 @@ export function About() {
 
         <Reveal delay={0.08}>
           <p className="about-profile-lead">
-            Um pouco sobre quem está por trás das aulas e dos
-            materiais personalizados.
+            Um pouco sobre quem está por trás das aulas e dos materiais
+            personalizados.
           </p>
         </Reveal>
       </div>
@@ -162,9 +115,7 @@ export function About() {
 
           <Reveal delay={0.1}>
             <article className="about-panel about-panel-red">
-              <span className="about-panel-label">
-                PROFESSIONAL BACKGROUND
-              </span>
+              <span className="about-panel-label">PROFESSIONAL BACKGROUND</span>
 
               <p>
                 Sou formada pela <strong>UFPA</strong>, em{" "}
@@ -191,9 +142,8 @@ export function About() {
           </Reveal>
         </div>
 
-        <motion.aside
+        <aside
           className="about-collage"
-          style={{ y: collageY }}
           aria-label="Memórias, referências musicais e cultura pop"
         >
           <Reveal delay={0.12}>
@@ -238,104 +188,31 @@ export function About() {
             </TiltCard>
           </Reveal>
 
-          <AnimatePresence>
-            {showTwentyOneMemory && (
-              <motion.div
-                className="about-secret-memory"
-                initial={{
-                  opacity: 0,
-                  y: 90,
-                  scale: 0.72,
-                  filter: "blur(16px)",
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                  filter: "blur(0px)",
-                }}
-                exit={{ opacity: 0, y: 60, scale: 0.8 }}
-                transition={{
-                  duration: 1.65,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-              >
-                <TiltCard
-                  className="about-polaroid about-polaroid-memory"
-                  strength={4}
-                >
-                  <Image
-                    src="/images/twenty-one-pilots-memory.webp"
-                    alt="Registro em um show do Twenty One Pilots"
-                    width={788}
-                    height={1400}
-                    sizes="(max-width: 620px) 56vw, 245px"
-                    className="about-polaroid-image"
-                  />
-                  <span className="about-polaroid-caption">
-                    ✦
-                  </span>
-                </TiltCard>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {floatingStickers.map((sticker, index) => {
-            const animation = {
-              y: [0, index % 2 === 0 ? -9 : 8, 0],
-              rotate: sticker.rotate,
-            };
-
-            const transition = {
-              duration: sticker.duration,
-              repeat: Infinity,
-              ease: "easeInOut" as const,
-            };
-
-            if (sticker.secretTrigger) {
-              return (
-                <motion.button
-                  key={sticker.src}
-                  type="button"
-                  className={`about-reference-sticker about-reference-trigger ${sticker.className}`}
-                  animate={animation}
-                  transition={transition}
-                  whileHover={{ scale: 1.06 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={handleTwentyOnePilotsClick}
-                  aria-label="Twenty One Pilots. Clique três vezes para revelar uma memória."
-                >
-                  <Image
-                    src={sticker.src}
-                    alt="Twenty One Pilots"
-                    width={240}
-                    height={280}
-                    sizes="110px"
-                  />
-                  <span className="about-sticker-caption">{sticker.label}</span>
-                </motion.button>
-              );
-            }
-
-            return (
-              <motion.figure
-                key={sticker.src}
-                className={`about-reference-sticker ${sticker.className}`}
-                animate={animation}
-                transition={transition}
-              >
-                <Image
-                  src={sticker.src}
-                  alt=""
-                  aria-hidden="true"
-                  width={240}
-                  height={280}
-                  sizes="110px"
-                />
-                <figcaption>{sticker.label}</figcaption>
-              </motion.figure>
-            );
-          })}
+          {floatingStickers.map((sticker, index) => (
+            <motion.figure
+              key={sticker.src}
+              className={`about-reference-sticker ${sticker.className}`}
+              animate={{
+                y: [0, index % 2 === 0 ? -7 : 7, 0],
+                rotate: sticker.rotate,
+              }}
+              transition={{
+                duration: sticker.duration,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <Image
+                src={sticker.src}
+                alt=""
+                aria-hidden="true"
+                width={240}
+                height={280}
+                sizes="110px"
+              />
+              <figcaption>{sticker.label}</figcaption>
+            </motion.figure>
+          ))}
 
           <span
             className="about-collage-star about-collage-star-one"
@@ -349,7 +226,7 @@ export function About() {
           >
             ✦
           </span>
-        </motion.aside>
+        </aside>
       </div>
     </section>
   );

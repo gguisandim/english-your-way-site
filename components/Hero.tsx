@@ -9,7 +9,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MagneticLink } from "./MagneticLink";
 import { TiltCard } from "./TiltCard";
 
@@ -24,6 +24,7 @@ const words = [
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
+  const [canParallax, setCanParallax] = useState(false);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const smoothX = useSpring(mouseX, { stiffness: 80, damping: 22 });
@@ -37,20 +38,34 @@ export function Hero() {
   const visualY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 160]);
   const opacity = useTransform(scrollYProgress, [0, 0.86], [1, 0.12]);
 
+  useEffect(() => {
+    const media = window.matchMedia(
+      "(min-width: 821px) and (hover: hover) and (pointer: fine)",
+    );
+    const sync = () => setCanParallax(media.matches);
+
+    sync();
+    media.addEventListener("change", sync);
+
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  const parallaxEnabled = canParallax && !reduceMotion;
+
   return (
     <section
       ref={ref}
       className="hero"
       id="inicio"
       onMouseMove={(event) => {
-        if (reduceMotion) return;
+        if (!parallaxEnabled) return;
         mouseX.set(event.clientX / window.innerWidth - 0.5);
         mouseY.set(event.clientY / window.innerHeight - 0.5);
       }}
     >
       <div className="hero-noise" aria-hidden="true" />
-      <motion.div className="hero-inner" style={{ opacity }}>
-        <motion.div className="hero-copy" style={{ y: copyY }}>
+      <motion.div className="hero-inner" style={{ opacity: parallaxEnabled ? opacity : 1 }}>
+        <motion.div className="hero-copy" style={{ y: parallaxEnabled ? copyY : 0 }}>
           <motion.span
             className="hero-kicker"
             initial={reduceMotion ? false : { opacity: 0, y: 20, rotate: -4 }}
@@ -102,8 +117,20 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        <motion.div className="hero-visual" style={{ y: visualY, x: portraitX }}>
-          <motion.div className="mini-photo-cluster" style={{ x: collageX, y: collageY }}>
+        <motion.div
+          className="hero-visual"
+          style={{
+            y: parallaxEnabled ? visualY : 0,
+            x: parallaxEnabled ? portraitX : 0,
+          }}
+        >
+          <motion.div
+            className="mini-photo-cluster"
+            style={{
+              x: parallaxEnabled ? collageX : 0,
+              y: parallaxEnabled ? collageY : 0,
+            }}
+          >
             <TiltCard className="mini-photo mini-photo-outdoors" strength={4}>
               <span className="photo-tape tape-light" aria-hidden="true" />
               <Image
@@ -141,8 +168,26 @@ export function Hero() {
             <span className="portrait-label label-top">✦</span>
             <span className="portrait-label label-bottom">✦</span>
           </TiltCard>
-          <motion.span className="hero-star hero-star-one" style={{ x: portraitX, y: portraitY }} aria-hidden="true">☆</motion.span>
-          <motion.span className="hero-star hero-star-two" style={{ x: collageX, y: collageY }} aria-hidden="true">✦</motion.span>
+          <motion.span
+            className="hero-star hero-star-one"
+            style={{
+              x: parallaxEnabled ? portraitX : 0,
+              y: parallaxEnabled ? portraitY : 0,
+            }}
+            aria-hidden="true"
+          >
+            ☆
+          </motion.span>
+          <motion.span
+            className="hero-star hero-star-two"
+            style={{
+              x: parallaxEnabled ? collageX : 0,
+              y: parallaxEnabled ? collageY : 0,
+            }}
+            aria-hidden="true"
+          >
+            ✦
+          </motion.span>
           <span className="hero-arrow" aria-hidden="true">↙</span>
           <span className="hero-checker" aria-hidden="true" />
         </motion.div>

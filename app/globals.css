@@ -1099,8 +1099,7 @@ img { display: block; max-width: 100%; height: auto; }
   filter: saturate(0.82) contrast(1.06);
 }
 
-.about-reference-sticker figcaption,
-.about-sticker-caption {
+.about-reference-sticker figcaption {
   position: absolute;
   left: 5px;
   right: 5px;
@@ -1142,55 +1141,11 @@ img { display: block; max-width: 100%; height: auto; }
   bottom: -4px;
 }
 
-.about-reference-trigger {
-  appearance: none;
-  font: inherit;
-  text-align: inherit;
-  cursor: pointer;
-  pointer-events: auto;
-}
 
-.about-reference-trigger:focus-visible {
-  outline: 2px solid var(--paper);
-  outline-offset: 5px;
-}
 
-.about-reference-trigger::after {
-  content: "";
-  position: absolute;
-  top: -11px;
-  right: -9px;
-  display: grid;
-  place-items: center;
-  width: 27px;
-  height: 27px;
-  border-radius: 50%;
-  color: var(--paper);
-  background: var(--red-deep);
-  font-family: "Courier New", monospace;
-  font-size: 8px;
-  font-weight: 900;
-  box-shadow: 3px 3px 0 var(--black);
-}
 
-.about-secret-memory {
-  position: absolute;
-  top: 500px;
-  left: 62px;
-  z-index: 10;
-  width: 248px;
-  transform-origin: 50% 100%;
-}
 
-.about-polaroid-memory {
-  width: 100%;
-  transform: rotate(-4deg);
-}
 
-.about-polaroid-memory .about-polaroid-image {
-  aspect-ratio: 4 / 5;
-  object-position: 50% 48%;
-}
 
 
 .about-collage-star {
@@ -1324,8 +1279,7 @@ img { display: block; max-width: 100%; height: auto; }
     height: 68px;
   }
 
-  .about-reference-sticker figcaption,
-.about-sticker-caption {
+  .about-reference-sticker figcaption {
     font-size: 6px;
   }
 
@@ -1355,18 +1309,7 @@ img { display: block; max-width: 100%; height: auto; }
     bottom: 0;
   }
 
-  .about-secret-memory {
-    top: 500px;
-    left: 50%;
-    width: min(58vw, 218px);
-    margin-left: -46%;
-  }
 
-  .about-reference-trigger::after {
-    width: 23px;
-    height: 23px;
-    font-size: 7px;
-  }
 
   .about-collage-star-one {
     right: 2px;
@@ -1554,5 +1497,124 @@ img { display: block; max-width: 100%; height: auto; }
 
   .contact-copy-button {
     width: 100%;
+  }
+}
+
+/* =========================================================
+   MOBILE STABILITY + ABOUT COLLAGE CLEANUP
+   ========================================================= */
+@media (max-width: 820px) {
+  body::before {
+    display: none;
+  }
+
+  .site-header.is-scrolled::before {
+    background: rgba(7, 7, 7, 0.94);
+    backdrop-filter: none;
+  }
+
+  .hero {
+    overflow: clip;
+  }
+
+  .hero-inner {
+    opacity: 1 !important;
+  }
+
+  .hero-copy,
+  .hero-visual,
+  .mini-photo-cluster,
+  .hero-star {
+    transform: none !important;
+  }
+
+  .hero-marquee > div {
+    animation-duration: 28s;
+  }
+
+  .title-piece {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
+  }
+}
+
+@media (max-width: 920px) {
+  .about-collage {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 620px) {
+  .about-collage {
+    min-height: 760px;
+    margin-top: 20px;
+  }
+
+  .about-reference-sticker {
+    transform: none !important;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+  }
+
+  .about-polaroid-main {
+    top: 145px;
+    right: 2px;
+    width: min(72vw, 286px);
+  }
+
+  .about-animal-card {
+    top: 18px;
+    left: 2px;
+  }
+
+  .about-polaroid-animal {
+    width: min(40vw, 150px);
+  }
+
+  .about-cat-card {
+    right: 2px;
+    bottom: 34px;
+  }
+
+  .about-polaroid-cat {
+    width: min(61vw, 224px);
+  }
+
+  .about-sticker-olivia {
+    top: 12px;
+    right: 26%;
+    width: 82px;
+  }
+
+  .about-sticker-top {
+    top: 88px;
+    right: 0;
+  }
+
+  .about-sticker-chappell {
+    top: 408px;
+    left: 0;
+  }
+
+  .about-sticker-spider {
+    top: auto;
+    left: 10px;
+    bottom: 102px;
+  }
+
+  .about-sticker-lorde {
+    right: auto;
+    left: 34%;
+    bottom: 0;
+  }
+
+  .about-collage-star-one {
+    top: 320px;
+    right: 0;
+    font-size: 38px;
+  }
+
+  .about-collage-star-two {
+    left: 18px;
+    bottom: 210px;
+    font-size: 30px;
   }
 }
