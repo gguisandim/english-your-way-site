@@ -4,10 +4,10 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { useEffect, useRef, useState } from "react";
 
 const links = [
-  { href: "#inicio", label: "Home" },
-  { href: "#sobre", label: "About" },
-  { href: "#aulas", label: "Classes" },
-  { href: "#contato", label: "Contact" },
+  { href: "#inicio", label: "Início" },
+  { href: "#sobre", label: "Sobre" },
+  { href: "#aulas", label: "Aulas" },
+  { href: "#contato", label: "Contato" },
 ];
 
 export function Header() {
@@ -46,7 +46,7 @@ export function Header() {
     >
       <a className="brand" href="#inicio" aria-label="Voltar ao início">
         <span>ENGLISH / YOUR WAY</span>
-        <small>LANGUAGE · CULTURE · CONNECTION</small>
+        <small>IDIOMA · CULTURA · CONEXÃO</small>
       </a>
 
       <nav className="desktop-nav" aria-label="Navegação principal">

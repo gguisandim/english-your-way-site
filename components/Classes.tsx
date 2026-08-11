@@ -8,28 +8,28 @@ const classes = [
   {
     number: "01",
     icon: "•••",
-    title: "Conversation",
+    title: "Conversação",
     text: "Prática de conversação em situações reais e do cotidiano.",
     tone: "dark",
   },
   {
     number: "02",
     icon: "Aa",
-    title: "Vocabulary",
+    title: "Vocabulário",
     text: "Ampliação de vocabulário em diferentes temas e contextos.",
     tone: "paper",
   },
   {
     number: "03",
     icon: "✎",
-    title: "Grammar",
+    title: "Gramática",
     text: "Gramática apresentada de maneira clara e contextualizada.",
     tone: "red",
   },
   {
     number: "04",
     icon: "↯",
-    title: "Practice",
+    title: "Prática",
     text: "Exercícios e atividades práticas para aplicar o conteúdo aprendido.",
     tone: "dark",
   },
@@ -40,15 +40,15 @@ export function Classes() {
     <section className="section classes" id="aulas">
       <div className="section-index">
         <span>02</span>
-        <span>CLASSES</span>
+        <span>AULAS</span>
       </div>
 
       <div className="classes-heading">
         <Reveal>
           <h2>
-            WHAT WE CAN
+            O QUE PODEMOS
             <br />
-            <em>WORK ON.</em>
+            <em>TRABALHAR.</em>
           </h2>
         </Reveal>
 
@@ -63,10 +63,10 @@ export function Classes() {
       <Reveal delay={0.14}>
         <div className="classes-info">
           <div className="classes-info-heading">
-            <span className="classes-info-index">HOW IT WORKS</span>
+            <span className="classes-info-index">COMO FUNCIONA</span>
 
             <h3>
-              AULAS ONLINE,
+              AULAS A DISTÂNCIA,
               <br />
               MATERIAL PERSONALIZADO.
             </h3>
@@ -74,13 +74,13 @@ export function Classes() {
 
           <div className="classes-info-copy">
             <p>
-              As aulas são realizadas de forma on-line, com materiais
+              As aulas são realizadas a distância, com materiais
               personalizados de acordo com o nível, os objetivos e as
               necessidades de aprendizagem.
             </p>
 
             <div className="classes-info-tags" aria-label="Características das aulas">
-              <span>100% online</span>
+              <span>100% a distância</span>
               <span>Material personalizado</span>
               <span>Conteúdo adaptado</span>
             </div>

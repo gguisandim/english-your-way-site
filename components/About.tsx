@@ -30,7 +30,7 @@ const floatingStickers = [
   },
   {
     src: "/images/sticker-spiderman.webp",
-    label: "Spider-Man",
+    label: "Homem-Aranha",
     className: "about-sticker-spider",
     duration: 4.9,
     rotate: [-5, 3, -5],
@@ -51,17 +51,17 @@ export function About() {
     <section ref={ref} className="section about about-profile" id="sobre">
       <div className="section-index">
         <span>01</span>
-        <span>ABOUT</span>
+        <span>SOBRE</span>
       </div>
 
       <div className="about-profile-heading">
         <Reveal>
-          <p className="about-profile-note">music · culture · language ↓</p>
+          <p className="about-profile-note">música · cultura · idioma ↓</p>
 
           <h2>
-            ABOUT
+            SOBRE
             <br />
-            <em>ME.</em>
+            <em>MIM.</em>
           </h2>
         </Reveal>
 
@@ -77,10 +77,10 @@ export function About() {
         <div className="about-content-stack">
           <Reveal>
             <article className="about-panel about-panel-paper">
-              <span className="about-panel-label">ABOUT ME</span>
+              <span className="about-panel-label">SOBRE MIM</span>
 
               <h3>
-                Hi there! Meu nome é Heloisa, mas pode me chamar de Teacher!
+                Olá! Meu nome é Heloisa, mas pode me chamar de professora!
               </h3>
 
               <p>
@@ -115,7 +115,7 @@ export function About() {
 
           <Reveal delay={0.1}>
             <article className="about-panel about-panel-red">
-              <span className="about-panel-label">PROFESSIONAL BACKGROUND</span>
+              <span className="about-panel-label">TRAJETÓRIA PROFISSIONAL</span>
 
               <p>
                 Sou formada pela <strong>UFPA</strong>, em{" "}

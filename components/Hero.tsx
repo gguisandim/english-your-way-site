@@ -72,10 +72,10 @@ export function Hero() {
             animate={reduceMotion ? undefined : { opacity: 1, y: 0, rotate: -2 }}
             transition={{ delay: 1.25, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
-            English, but make it yours.
+            Inglês, mas do seu jeito.
           </motion.span>
 
-          <h1 className="hero-title" aria-label="Do you speak English?">
+          <h1 className="hero-title" aria-label="Aprenda inglês do seu jeito">
             {words.map((word, index) => (
               <motion.span
                 key={word.text}
@@ -197,7 +197,7 @@ export function Hero() {
         <div>
           {Array.from({ length: 2 }).map((_, group) => (
             <span key={group}>
-              SPEAK <i>★</i> PRACTICE <i>★</i> CONNECT <i>★</i> BE YOU <i>★</i>
+              FALE <i>★</i> PRATIQUE <i>★</i> CONECTE-SE <i>★</i> SEJA VOCÊ <i>★</i>
             </span>
           ))}
         </div>

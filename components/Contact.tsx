@@ -47,12 +47,12 @@ export function Contact() {
       <Reveal>
         <div className="contact-paper">
           <div>
-            <span className="contact-kicker">READY WHEN YOU ARE</span>
+            <span className="contact-kicker">QUANDO VOCÊ QUISER</span>
 
             <h2>
-              LET&apos;S LEARN
+              VAMOS APRENDER
               <br />
-              TOGETHER.
+              JUNTOS.
             </h2>
           </div>
 
